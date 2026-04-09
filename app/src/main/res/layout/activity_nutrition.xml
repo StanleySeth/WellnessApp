@@ -6,93 +6,815 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#F0F7F4"
     tools:context=".NutritionActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingBottom="32dp">
 
-        <!-- Title -->
+        <!-- ══════════════════════════════════════
+             HERO HEADER BANNER
+        ══════════════════════════════════════ -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:background="#1B5E20">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/image5"
+                android:scaleType="centerCrop"
+                android:alpha="0.40"
+                android:contentDescription="@string/content_desc_hero"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:padding="24dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🥗"
+                    android:textSize="42sp"
+                    android:layout_marginBottom="6dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nutrition_wellness_title"
+                    android:textSize="30sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:fontFamily="serif"
+                    android:textAlignment="center"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nutrition_wellness_subtitle"
+                    android:textSize="13sp"
+                    android:textColor="#C8E6C9"
+                    android:textAlignment="center"
+                    android:layout_marginTop="6dp"/>
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- ══════════════════════════════════════
+             MOTIVATIONAL QUOTE CARD
+        ══════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="6dp"
+            app:cardBackgroundColor="#E8F5E9">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="💬"
+                    android:textSize="30sp"
+                    android:layout_marginEnd="12dp"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/quote_of_the_day_label"
+                        android:textSize="11sp"
+                        android:textColor="#558B2F"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.1"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/quote_hippocrates"
+                        android:textSize="14sp"
+                        android:textColor="#1B5E20"
+                        android:fontFamily="serif"
+                        android:textStyle="italic"
+                        android:layout_marginTop="4dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/quote_author_hippocrates"
+                        android:textSize="12sp"
+                        android:textColor="#81C784"
+                        android:layout_marginTop="4dp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Section Label -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Nutrition Advice"
-            android:textSize="32sp"
-            android:textAlignment="center"
+            android:text="@string/todays_nutrition_tips"
+            android:textSize="13sp"
             android:textStyle="bold"
-            android:textColor="#150AC8"
-            android:layout_marginBottom="16dp"/>
+            android:textColor="#388E3C"
+            android:letterSpacing="0.08"
+            android:layout_marginStart="16dp"
+            android:layout_marginBottom="4dp"/>
 
-        <!-- Tip 1 -->
-        <ImageView
+        <!-- ══════════════════════════════════════
+             TIP CARD 1 — Fruits & Vegetables
+        ══════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
-            android:layout_height="180dp"
-            android:src="@drawable/image5"
-            android:scaleType="centerCrop"/>
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="14dp"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="5dp"
+            app:cardBackgroundColor="#FFFFFF">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="175dp"
+                    android:src="@drawable/image5"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="@string/content_desc_fruits"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:background="#66BB6A"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🥦"
+                            android:textSize="22sp"
+                            android:layout_marginEnd="8dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/tip_1_title"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="#2E7D32"
+                            android:fontFamily="serif"/>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tip_1_desc"
+                        android:textSize="14sp"
+                        android:textColor="#424242"
+                        android:lineSpacingMultiplier="1.5"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tip_1_target"
+                        android:textSize="13sp"
+                        android:textColor="#558B2F"
+                        android:textStyle="bold"
+                        android:layout_marginTop="10dp"
+                        android:background="#F1F8E9"
+                        android:padding="8dp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ══════════════════════════════════════
+             TIP CARD 2 — Hydration
+        ══════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="14dp"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="5dp"
+            app:cardBackgroundColor="#FFFFFF">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="175dp"
+                    android:src="@drawable/glass_of_water"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="@string/content_desc_water"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:background="#29B6F6"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="💧"
+                            android:textSize="22sp"
+                            android:layout_marginEnd="8dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/tip_2_title"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="#0277BD"
+                            android:fontFamily="serif"/>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tip_2_desc"
+                        android:textSize="14sp"
+                        android:textColor="#424242"
+                        android:lineSpacingMultiplier="1.5"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tip_2_target"
+                        android:textSize="13sp"
+                        android:textColor="#0277BD"
+                        android:textStyle="bold"
+                        android:layout_marginTop="10dp"
+                        android:background="#E1F5FE"
+                        android:padding="8dp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ══════════════════════════════════════
+             TIP CARD 3 — Balanced Diet
+        ══════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="14dp"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="5dp"
+            app:cardBackgroundColor="#FFFFFF">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="175dp"
+                    android:src="@drawable/image6"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="@string/content_desc_balanced"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:background="#FFA726"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="⚖️"
+                            android:textSize="22sp"
+                            android:layout_marginEnd="8dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/tip_3_title"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="#E65100"
+                            android:fontFamily="serif"/>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tip_3_desc"
+                        android:textSize="14sp"
+                        android:textColor="#424242"
+                        android:lineSpacingMultiplier="1.5"/>
+
+                    <!-- Macro breakdown chips -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="12dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/macro_protein"
+                            android:textSize="12sp"
+                            android:textColor="#BF360C"
+                            android:textStyle="bold"
+                            android:background="#FBE9E7"
+                            android:padding="8dp"
+                            android:textAlignment="center"
+                            android:layout_marginEnd="4dp"/>
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/macro_carbs"
+                            android:textSize="12sp"
+                            android:textColor="#E65100"
+                            android:textStyle="bold"
+                            android:background="#FFF3E0"
+                            android:padding="8dp"
+                            android:textAlignment="center"
+                            android:layout_marginEnd="4dp"/>
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/macro_fats"
+                            android:textSize="12sp"
+                            android:textColor="#558B2F"
+                            android:textStyle="bold"
+                            android:background="#F9FBE7"
+                            android:padding="8dp"
+                            android:textAlignment="center"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ══════════════════════════════════════
+             TIP CARD 4 — Cut the Junk
+        ══════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="14dp"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="5dp"
+            app:cardBackgroundColor="#FFFFFF">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="175dp"
+                    android:src="@drawable/avoid_junk"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="@string/content_desc_junk"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:background="#EF5350"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🚫"
+                            android:textSize="22sp"
+                            android:layout_marginEnd="8dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/tip_4_title"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="#C62828"
+                            android:fontFamily="serif"/>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tip_4_desc"
+                        android:textSize="14sp"
+                        android:textColor="#424242"
+                        android:lineSpacingMultiplier="1.5"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tip_4_target"
+                        android:textSize="13sp"
+                        android:textColor="#C62828"
+                        android:textStyle="bold"
+                        android:layout_marginTop="10dp"
+                        android:background="#FFEBEE"
+                        android:padding="8dp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ══════════════════════════════════════
+             TIP CARD 5 — Mindful Eating (NEW)
+        ══════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="14dp"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="5dp"
+            app:cardBackgroundColor="#FFFFFF">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="10dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🧘"
+                        android:textSize="26sp"
+                        android:layout_marginEnd="10dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tip_5_title"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#6A1B9A"
+                        android:fontFamily="serif"/>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tip_5_desc"
+                    android:textSize="14sp"
+                    android:textColor="#424242"
+                    android:lineSpacingMultiplier="1.5"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tip_5_target"
+                    android:textSize="13sp"
+                    android:textColor="#6A1B9A"
+                    android:textStyle="bold"
+                    android:layout_marginTop="10dp"
+                    android:background="#F3E5F5"
+                    android:padding="8dp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ══════════════════════════════════════
+             TIP CARD 6 — Sleep & Recovery (NEW)
+        ══════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="14dp"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="5dp"
+            app:cardBackgroundColor="#FFFFFF">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="10dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="😴"
+                        android:textSize="26sp"
+                        android:layout_marginEnd="10dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tip_6_title"
+                        android:textSize="17sp"
+                        android:textStyle="bold"
+                        android:textColor="#1565C0"
+                        android:fontFamily="serif"/>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tip_6_desc"
+                    android:textSize="14sp"
+                    android:textColor="#424242"
+                    android:lineSpacingMultiplier="1.5"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tip_6_target"
+                    android:textSize="13sp"
+                    android:textColor="#1565C0"
+                    android:textStyle="bold"
+                    android:layout_marginTop="10dp"
+                    android:background="#E3F2FD"
+                    android:padding="8dp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ══════════════════════════════════════
+             DAILY WELLNESS CHECKLIST CARD (NEW)
+        ══════════════════════════════════════ -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Eat more fruits and vegetables. They are rich in vitamins, minerals, and fiber that help your body stay healthy and energized."
-            android:textSize="16sp"
-            android:padding="8dp"/>
+            android:text="@string/checklist_title"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#388E3C"
+            android:letterSpacing="0.08"
+            android:layout_marginStart="16dp"
+            android:layout_marginBottom="4dp"
+            android:layout_marginTop="4dp"/>
 
-        <!-- Tip 2 -->
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="180dp"
-            android:src="@drawable/glass_of_water"
-            android:scaleType="centerCrop"
-            android:layout_marginTop="12dp"/>
-
-        <TextView
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Stay hydrated by drinking plenty of water throughout the day. Proper hydration supports digestion and overall health."
-            android:textSize="16sp"
-            android:padding="8dp"/>
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="14dp"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="5dp"
+            app:cardBackgroundColor="#FFFFFF">
 
-        <!-- Tip 3 -->
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="180dp"
-            android:src="@drawable/image6"
-            android:scaleType="centerCrop"
-            android:layout_marginTop="12dp"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-        <TextView
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="8dp">
+                    <CheckBox android:id="@+id/cbWater" android:layout_width="wrap_content" android:layout_height="wrap_content" android:buttonTint="#388E3C"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/checklist_water" android:textSize="14sp" android:textColor="#333333" android:layout_marginStart="8dp" android:id="@+id/checkWater" />
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E0E0E0"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="8dp">
+                    <CheckBox android:id="@+id/cbVegetables" android:layout_width="wrap_content" android:layout_height="wrap_content" android:buttonTint="#388E3C"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/checklist_vegetables" android:textSize="14sp" android:textColor="#333333" android:layout_marginStart="8dp" android:id="@+id/checkVegetables" />
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E0E0E0"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="8dp">
+                    <CheckBox android:id="@+id/cbSugaryDrinks" android:layout_width="wrap_content" android:layout_height="wrap_content" android:buttonTint="#388E3C"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/checklist_sugary_drinks" android:textSize="14sp" android:textColor="#333333" android:layout_marginStart="8dp" android:id="@+id/checkNoDrinks" />
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E0E0E0"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="8dp">
+                    <CheckBox android:id="@+id/cbProtein" android:layout_width="wrap_content" android:layout_height="wrap_content" android:buttonTint="#388E3C"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/checklist_protein" android:textSize="14sp" android:textColor="#333333" android:layout_marginStart="8dp" android:id="@+id/checkProtein" />
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E0E0E0"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="8dp">
+                    <CheckBox android:id="@+id/cbMindful" android:layout_width="wrap_content" android:layout_height="wrap_content" android:buttonTint="#388E3C"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/checklist_mindful" android:textSize="14sp" android:textColor="#333333" android:layout_marginStart="8dp" android:id="@+id/checkMindful" />
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E0E0E0"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="8dp">
+                    <CheckBox android:id="@+id/cbSleep" android:layout_width="wrap_content" android:layout_height="wrap_content" android:buttonTint="#388E3C"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/checklist_sleep" android:textSize="14sp" android:textColor="#333333" android:layout_marginStart="8dp" android:id="@+id/checkSleep" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ══════════════════════════════════════
+             DID YOU KNOW — DARK ACCENT CARD (NEW)
+        ══════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Maintain a balanced diet by including proteins, carbohydrates, and healthy fats in your meals."
-            android:textSize="16sp"
-            android:padding="8dp"/>
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="14dp"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="#1B5E20">
 
-        <!-- Tip 4 -->
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="180dp"
-            android:src="@drawable/avoid_junk"
-            android:scaleType="centerCrop"
-            android:layout_marginTop="12dp"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
 
-        <TextView
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/did_you_know_title"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#A5D6A7"
+                    android:letterSpacing="0.1"
+                    android:layout_marginBottom="8dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/did_you_know_desc"
+                    android:textSize="15sp"
+                    android:textColor="#FFFFFF"
+                    android:fontFamily="serif"
+                    android:lineSpacingMultiplier="1.6"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/did_you_know_source"
+                    android:textSize="11sp"
+                    android:textColor="#81C784"
+                    android:layout_marginTop="10dp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ══════════════════════════════════════
+             REWARD BUTTON CARD
+        ══════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Limit processed and sugary foods. They can lead to weight gain and increase the risk of chronic diseases."
-            android:textSize="16sp"
-            android:padding="8dp"/>
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="24dp"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="10dp"
+            app:cardBackgroundColor="#FFFFFF">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp"
+                android:gravity="center">
 
-        <Button
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/reward"
-            android:text="Reward"
-            android:textSize="20sp"
-            android:fontFamily="serif"
-            android:onClick="showRewardedAd" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏆"
+                    android:textSize="44sp"
+                    android:layout_marginBottom="6dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/reward_congrats"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#1B5E20"
+                    android:fontFamily="serif"
+                    android:textAlignment="center"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/reward_desc"
+                    android:textSize="13sp"
+                    android:textColor="#757575"
+                    android:textAlignment="center"
+                    android:lineSpacingMultiplier="1.5"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="18dp"/>
+
+                <Button
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:id="@+id/reward"
+                    android:text="@string/reward_button"
+                    android:textSize="18sp"
+                    android:fontFamily="serif"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#2E7D32"
+                    android:onClick="showRewardedAd"
+                    android:stateListAnimator="@null"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/reward_footer"
+                    android:textSize="11sp"
+                    android:textColor="#BDBDBD"
+                    android:textAlignment="center"
+                    android:layout_marginTop="10dp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
 
     </LinearLayout>
 
