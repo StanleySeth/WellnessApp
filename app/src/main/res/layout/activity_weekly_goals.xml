@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5"
+    tools:context=".WeeklyGoalsActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Header -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Weekly Goals"
+            android:textSize="32sp"
+            android:textAlignment="center"
+            android:textStyle="bold"
+            android:textColor="#150AC8"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Banner Image -->
+        <ImageView
+            android:id="@+id/goalsImageView"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:scaleType="centerCrop"
+            android:contentDescription="Weekly Goals Image"
+            android:src="@drawable/weekly_goals"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Subtitle -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Track your weekly wellness goals and stay on top of your progress every day."
+            android:textSize="14sp"
+            android:textAlignment="center"
+            android:textColor="#666666"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Overall Progress Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="16dp"
+            android:layout_marginBottom="20dp"
+            android:elevation="4dp">
+
+            <TextView
+                android:id="@+id/tvWeeklySummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Overall Weekly Progress"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#222222"
+                android:layout_marginBottom="8dp"/>
+
+            <ProgressBar
+                android:id="@+id/overallWeeklyProgressBar"
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                android:progress="0"
+                android:layout_marginBottom="8dp"
+                android:progressTint="#150AC8"/>
+
+            <TextView
+                android:id="@+id/tvOverallWeeklyPercent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0 of 4 goals achieved (0%)"
+                android:textSize="14sp"
+                android:textColor="#666666"
+                android:textAlignment="center"/>
+        </LinearLayout>
+
+        <!-- Goals Section Label -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="This Week's Goals"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#150AC8"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Goal 1 -->
+        <LinearLayout
+            android:id="@+id/goalCard1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            android:layout_marginBottom="10dp"
+            android:elevation="2dp"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/num_1"
+                android:contentDescription="Exercise icon"
+                android:layout_marginEnd="12dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Exercise 30 mins/day"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#222222"/>
+
+                <TextView
+                    android:id="@+id/tvStatusGoal1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="5 out of 7 days"
+                    android:textSize="13sp"
+                    android:textColor="#888888"/>
+
+                <ProgressBar
+                    android:id="@+id/progressGoal1"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                    android:progress="71"
+                    android:layout_marginTop="6dp"
+                    android:progressTint="#150AC8"/>
+
+            </LinearLayout>
+
+            <CheckBox
+                android:id="@+id/checkGoal1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:buttonTint="#150AC8"/>
+
+        </LinearLayout>
+
+        <!-- Goal 2 -->
+        <LinearLayout
+            android:id="@+id/goalCard2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            android:layout_marginBottom="10dp"
+            android:elevation="2dp"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/num_2"
+                android:contentDescription="Water icon"
+                android:layout_marginEnd="12dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Drink 8 glasses of water"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#222222"/>
+
+                <TextView
+                    android:id="@+id/tvStatusGoal2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="6 out of 7 days"
+                    android:textSize="13sp"
+                    android:textColor="#888888"/>
+
+                <ProgressBar
+                    android:id="@+id/progressGoal2"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                    android:progress="86"
+                    android:layout_marginTop="6dp"
+                    android:progressTint="#150AC8"/>
+
+            </LinearLayout>
+
+            <CheckBox
+                android:id="@+id/checkGoal2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:buttonTint="#150AC8"/>
+
+        </LinearLayout>
+
+        <!-- Goal 3 -->
+        <LinearLayout
+            android:id="@+id/goalCard3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            android:layout_marginBottom="10dp"
+            android:elevation="2dp"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/num_3"
+                android:contentDescription="Sleep icon"
+                android:layout_marginEnd="12dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sleep 8 hours/night"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#222222"/>
+
+                <TextView
+                    android:id="@+id/tvStatusGoal3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="3 out of 7 days"
+                    android:textSize="13sp"
+                    android:textColor="#888888"/>
+
+                <ProgressBar
+                    android:id="@+id/progressGoal3"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                    android:progress="43"
+                    android:layout_marginTop="6dp"
+                    android:progressTint="#150AC8"/>
+
+            </LinearLayout>
+
+            <CheckBox
+                android:id="@+id/checkGoal3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:buttonTint="#150AC8"/>
+
+        </LinearLayout>
+
+        <!-- Goal 4 -->
+        <LinearLayout
+            android:id="@+id/goalCard4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            android:layout_marginBottom="10dp"
+            android:elevation="2dp"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/num_4"
+                android:contentDescription="Meditation icon"
+                android:layout_marginEnd="12dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Meditate 10 mins/day"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#222222"/>
+
+                <TextView
+                    android:id="@+id/tvStatusGoal4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="2 out of 7 days"
+                    android:textSize="13sp"
+                    android:textColor="#888888"/>
+
+                <ProgressBar
+                    android:id="@+id/progressGoal4"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                    android:progress="29"
+                    android:layout_marginTop="6dp"
+                    android:progressTint="#150AC8"/>
+
+            </LinearLayout>
+
+            <CheckBox
+                android:id="@+id/checkGoal4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:buttonTint="#150AC8"/>
+
+        </LinearLayout>
+
+        <!-- Reset Countdown -->
+        <TextView
+            android:id="@+id/tvResetCountdown"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="⏰ Calculating reset time..."
+            android:textSize="13sp"
+            android:textAlignment="center"
+            android:textColor="#777777"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Track Progress Button -->
+        <Button
+            android:id="@+id/btnTrackProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="View My Progress"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#150AC8"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="24dp"
+            android:padding="14dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

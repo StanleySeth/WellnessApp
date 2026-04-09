@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".NutritionActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nutrition Advice"
+            android:textSize="32sp"
+            android:textAlignment="center"
+            android:textStyle="bold"
+            android:textColor="#150AC8"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Tip 1 -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:src="@drawable/image5"
+            android:scaleType="centerCrop"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Eat more fruits and vegetables. They are rich in vitamins, minerals, and fiber that help your body stay healthy and energized."
+            android:textSize="16sp"
+            android:padding="8dp"/>
+
+        <!-- Tip 2 -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:src="@drawable/glass_of_water"
+            android:scaleType="centerCrop"
+            android:layout_marginTop="12dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Stay hydrated by drinking plenty of water throughout the day. Proper hydration supports digestion and overall health."
+            android:textSize="16sp"
+            android:padding="8dp"/>
+
+        <!-- Tip 3 -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:src="@drawable/image6"
+            android:scaleType="centerCrop"
+            android:layout_marginTop="12dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Maintain a balanced diet by including proteins, carbohydrates, and healthy fats in your meals."
+            android:textSize="16sp"
+            android:padding="8dp"/>
+
+        <!-- Tip 4 -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:src="@drawable/avoid_junk"
+            android:scaleType="centerCrop"
+            android:layout_marginTop="12dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Limit processed and sugary foods. They can lead to weight gain and increase the risk of chronic diseases."
+            android:textSize="16sp"
+            android:padding="8dp"/>
+
+
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/reward"
+            android:text="Reward"
+            android:textSize="20sp"
+            android:fontFamily="serif"
+            android:onClick="showRewardedAd" />
+
+    </LinearLayout>
+
+</ScrollView>

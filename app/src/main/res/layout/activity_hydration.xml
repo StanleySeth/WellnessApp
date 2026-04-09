@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#097"
+    tools:context=".HydrationActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
+
+        <!-- VIEW 1: ImageView -->
+        <ImageView
+            android:id="@+id/imgHydration"
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:layout_marginBottom="16dp"
+            android:src="@drawable/drink_more_water"
+            android:contentDescription="Hydration icon" />
+
+        <!-- VIEW 2: Title TextView -->
+        <TextView
+            android:id="@+id/tvHydrationAlert"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Hydration Alert"
+            android:textSize="32sp"
+            android:textAlignment="center"
+            android:textStyle="bold"
+            android:textColor="#150AC8"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- VIEW 3: Subtitle TextView -->
+        <TextView
+            android:id="@+id/tvSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Stay hydrated throughout the day!"
+            android:textSize="16sp"
+            android:textAlignment="center"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- VIEW 4: Tip Card TextView -->
+        <TextView
+            android:id="@+id/tvHydrationTip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="💧 Tip: Drink at least 8 glasses of water daily to keep your body functioning at its best."
+            android:textSize="15sp"
+            android:textColor="#FFFFFF"
+            android:textAlignment="center"
+            android:background="#1A000000"
+            android:padding="16dp"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- VIEW 5: ProgressBar -->
+        <ProgressBar
+            android:id="@+id/progressHydration"
+            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="8"
+            android:progress="3"
+            android:progressTint="#150AC8"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvProgressLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="3 of 8 glasses consumed"
+            android:textSize="13sp"
+            android:textAlignment="center"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- VIEW 6: Button -->
+        <Button
+            android:id="@+id/btnLogWater"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Log a Glass of Water"
+            android:backgroundTint="#150AC8"
+            android:textColor="#FFFFFF"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"/>
+
+    </LinearLayout>
+
+</ScrollView>
