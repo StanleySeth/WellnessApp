@@ -3,12 +3,14 @@ package com.example.wellnessapp
 import android.content.Context
 import android.os.Bundle
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.bumptech.glide.Glide
 
 class HydrationActivity : AppCompatActivity() {
 
@@ -33,6 +35,10 @@ class HydrationActivity : AppCompatActivity() {
         progressBar = findViewById(R.id.progressHydration)
         progressLabel = findViewById(R.id.tvProgressLabel)
         btnLogWater = findViewById(R.id.btnLogWater)
+
+        // Use Glide to load the hydration image safely
+        val imgHydration = findViewById<ImageView>(R.id.imgHydration)
+        Glide.with(this).load(R.drawable.drink_more_water).into(imgHydration)
 
         val prefs = getSharedPreferences("hydration_prefs", Context.MODE_PRIVATE)
 

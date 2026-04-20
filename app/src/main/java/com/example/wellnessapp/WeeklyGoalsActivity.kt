@@ -40,7 +40,6 @@ class WeeklyGoalsActivity : AppCompatActivity() {
     private lateinit var progressGoal3: ProgressBar
     private lateinit var progressGoal4: ProgressBar
     private lateinit var overallWeeklyProgressBar: ProgressBar
-
     private lateinit var tvStatusGoal1: TextView
     private lateinit var tvStatusGoal2: TextView
     private lateinit var tvStatusGoal3: TextView

@@ -27,9 +27,9 @@
 
         <!-- Tip 1 -->
         <ImageView
+            android:id="@+id/ivMeditation1"
             android:layout_width="match_parent"
             android:layout_height="180dp"
-            android:src="@drawable/meditation"
             android:scaleType="centerCrop"/>
 
         <TextView
@@ -41,9 +41,9 @@
 
         <!-- Tip 2 -->
         <ImageView
+            android:id="@+id/ivMeditation2"
             android:layout_width="match_parent"
             android:layout_height="180dp"
-            android:src="@drawable/breathing"
             android:scaleType="centerCrop"
             android:layout_marginTop="12dp"/>
 
@@ -56,9 +56,9 @@
 
         <!-- Tip 3 -->
         <ImageView
+            android:id="@+id/ivMeditation3"
             android:layout_width="match_parent"
             android:layout_height="180dp"
-            android:src="@drawable/mindfulness"
             android:scaleType="centerCrop"
             android:layout_marginTop="12dp"/>
 
@@ -71,9 +71,9 @@
 
         <!-- Tip 4 -->
         <ImageView
+            android:id="@+id/ivMeditation4"
             android:layout_width="match_parent"
             android:layout_height="180dp"
-            android:src="@drawable/relaxation"
             android:scaleType="centerCrop"
             android:layout_marginTop="12dp"/>
 

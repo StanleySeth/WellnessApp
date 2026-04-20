@@ -5,11 +5,13 @@ import android.content.Context
 import android.os.Bundle
 import android.view.View
 import android.widget.CheckBox
+import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.bumptech.glide.Glide
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.rewarded.RewardedAd
@@ -51,6 +53,7 @@ class NutritionActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_nutrition)
 
+        loadImagesWithGlide()
         loadRewardedAd(this)
         resetChecklistIfNewDay()
         restoreChecklistState()
@@ -60,6 +63,29 @@ class NutritionActivity : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+    }
+
+    private fun loadImagesWithGlide() {
+        // Hero Image
+        findViewById<ImageView>(R.id.ivHeroImage)?.let {
+            Glide.with(this).load(R.drawable.nutrition_banner).into(it)
+        }
+        // Tip 1
+        findViewById<ImageView>(R.id.ivTip1)?.let {
+            Glide.with(this).load(R.drawable.image5).into(it)
+        }
+        // Tip 2
+        findViewById<ImageView>(R.id.ivTip2)?.let {
+            Glide.with(this).load(R.drawable.glass_of_water).into(it)
+        }
+        // Tip 3
+        findViewById<ImageView>(R.id.ivTip3)?.let {
+            Glide.with(this).load(R.drawable.image6).into(it)
+        }
+        // Tip 4
+        findViewById<ImageView>(R.id.ivTip4)?.let {
+            Glide.with(this).load(R.drawable.avoid_junk).into(it)
         }
     }
 
@@ -107,7 +133,7 @@ class NutritionActivity : AppCompatActivity() {
         val adRequest = AdRequest.Builder().build()
         RewardedAd.load(
             context,
-            "ca-app-pub-3940256099942544/5224354917",
+            "ca-app-pub-5989693106677988/5901530726",
             adRequest,
             object : RewardedAdLoadCallback() {
                 override fun onAdLoaded(ad: RewardedAd) {

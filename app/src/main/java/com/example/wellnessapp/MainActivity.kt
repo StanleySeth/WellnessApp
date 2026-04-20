@@ -3,11 +3,13 @@ package com.example.wellnessapp
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.bumptech.glide.Glide
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
@@ -19,7 +21,6 @@ private var mInterstitialAd: InterstitialAd? = null
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-//        The above code enable us to run the code
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
@@ -29,6 +30,10 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        // Load image with Glide to prevent Canvas memory issues
+        val ivHero = findViewById<ImageView>(R.id.ivMainHero)
+        Glide.with(this).load(R.drawable.image1).into(ivHero)
+
         MobileAds.initialize(this) {}
         val adView = findViewById<AdView>(R.id.adView)
         val adRequest = AdRequest.Builder().build()
@@ -37,7 +42,7 @@ class MainActivity : AppCompatActivity() {
         // Load the interstitial ad
         loadInterstitialAd()
 
-//        Find buttons by use of their ID
+        // Find buttons by use of their ID
         val healthButton = findViewById<Button>(R.id.Healthy_recipes)
         val nutritionButton = findViewById<Button>(R.id.Nutrition_advice)
         val meditationButton = findViewById<Button>(R.id.Meditation)
@@ -48,52 +53,50 @@ class MainActivity : AppCompatActivity() {
         val progressButton = findViewById<Button>(R.id.Check_progress)
         val runmorebutton = findViewById<Button>(R.id.learnmore)
 
-//        Set onClick listener to the buttons as you do the intent to the different pages/activities
+        // Set onClick listener to the buttons
         healthButton.setOnClickListener {
             val intent = Intent(applicationContext, HealthActivity::class.java)
             startActivity(intent)
             showInterstitialAd()
         }
-//        =========================================
+
         nutritionButton.setOnClickListener {
             val intent = Intent(applicationContext, NutritionActivity::class.java)
             startActivity(intent)
-
         }
-//        ===========================================
+
         meditationButton.setOnClickListener {
             val intent = Intent(applicationContext, MeditationActivity::class.java)
             startActivity(intent)
         }
-//        ====================================
+
         hydrationButton.setOnClickListener {
             val intent = Intent(applicationContext, HydrationActivity::class.java)
             startActivity(intent)
             showInterstitialAd()
         }
-//        =====================================
+
         exerciseButton.setOnClickListener {
             val intent = Intent(applicationContext, ExerciseActivity::class.java)
             startActivity(intent)
         }
-//        =========================================
+
         motivationButton.setOnClickListener {
             val intent = Intent(applicationContext, MotivationActivity::class.java)
             startActivity(intent)
         }
-//        =========================================
+
         goalsButton.setOnClickListener {
-            val intent = Intent(applicationContext, WeeklyGoalsActivity::class.java)
+            val intent = Intent(this, WeeklyGoalsActivity::class.java)
             startActivity(intent)
             showInterstitialAd()
         }
-//        ===========================================
+
         progressButton.setOnClickListener {
             val intent = Intent(applicationContext, ProgressActivity::class.java)
             startActivity(intent)
         }
 
-//        Below is an implicit intent
         runmorebutton.setOnClickListener {
             val intent = Intent(Intent.ACTION_VIEW, "https://www.healthline.com/health/how-to-maintain-a-healthy-lifestyle".toUri())
             startActivity(intent)
@@ -102,13 +105,11 @@ class MainActivity : AppCompatActivity() {
 
     fun loadInterstitialAd() {
         val adRequest = AdRequest.Builder().build()
-        //Requests interstitial ads
         InterstitialAd.load(
             this,
             "ca-app-pub-3940256099942544/1033173712", // Test ID
             adRequest,
             object : InterstitialAdLoadCallback() {
-
                 override fun onAdLoaded(ad: InterstitialAd) {
                     mInterstitialAd = ad
                 }
@@ -118,13 +119,12 @@ class MainActivity : AppCompatActivity() {
             }
         )
     }
-    //Function checks if ad already running not to run anothet one and overlap - which is wrong
+
     fun showInterstitialAd() {
         if (mInterstitialAd != null) {
             mInterstitialAd?.show(this)
-            mInterstitialAd = null // Reset after showing
-            loadInterstitialAd() // Load the next one
+            mInterstitialAd = null
+            loadInterstitialAd()
         }
     }
-
 }

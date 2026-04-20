@@ -43,6 +43,10 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation("com.google.android.gms:play-services-ads:23.0.0")
     implementation(libs.firebase.dataconnect)
+    
+    // Efficient image loading
+    implementation(libs.glide)
+    
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

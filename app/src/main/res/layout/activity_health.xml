@@ -25,9 +25,9 @@
             android:textColor="#140AC8"/>
         
         <ImageView
+            android:id="@+id/ivHealthHero"
             android:layout_width="match_parent"
             android:layout_height="200dp"
-            android:src="@drawable/image2"
             android:scaleType="centerCrop"/>
 
         <TextView
@@ -38,8 +38,6 @@
             android:textSize="16sp"
             android:padding="16dp"
             android:textColor="@color/white"/>
-
-
 
     </LinearLayout>
 

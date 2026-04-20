@@ -9,14 +9,12 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-<!--    Below is a linear layout that holds all our views-->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="20dp">
 
-<!--    Below is a Textview-->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -28,11 +26,10 @@
             android:textColor="#53D018"
             android:layout_marginBottom="16dp"/>
 
-<!--        Below is our image-->
         <ImageView
+            android:id="@+id/ivMainHero"
             android:layout_width="match_parent"
             android:layout_height="200dp"
-            android:src="@drawable/image1"
             android:scaleType="centerCrop"
             android:layout_marginBottom="16dp"
             android:layout_marginTop="15dp"/>
@@ -44,9 +41,6 @@
             app:adSize="BANNER"
             app:adUnitId="ca-app-pub-3940256099942544/6300978111"/>
 
-
-
-        <!--        Below is our button1-->
         <Button
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -59,8 +53,6 @@
             android:textStyle="bold"
             android:backgroundTint="#F9AA33" />
 
-<!--        Below is our button2-->
-
         <Button
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -71,8 +63,6 @@
             android:textAlignment="center"
             android:textStyle="bold"
             android:layout_marginTop="15dp"/>
-
-        <!--        Below is our button3-->
 
         <Button
             android:layout_width="match_parent"
@@ -87,8 +77,6 @@
             android:layout_marginTop="15dp"
             android:backgroundTint="#F9AA33"/>
 
-        <!--        Below is our button4-->
-
         <Button
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -99,8 +87,6 @@
             android:textAlignment="center"
             android:textStyle="bold"
             android:layout_marginTop="15dp"/>
-
-        <!--        Below is our button5-->
 
         <Button
             android:layout_width="match_parent"
@@ -115,8 +101,6 @@
             android:layout_marginTop="15dp"
             android:backgroundTint="#F9AA33"/>
 
-        <!--        Below is our button6-->
-
         <Button
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -127,8 +111,6 @@
             android:textAlignment="center"
             android:textStyle="bold"
             android:layout_marginTop="15dp"/>
-
-        <!--        Below is our button7-->
 
         <Button
             android:layout_width="match_parent"
@@ -143,8 +125,6 @@
             android:layout_marginTop="15dp"
             android:backgroundTint="#F9AA33"/>
 
-        <!--        Below is our button8-->
-
         <Button
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -156,20 +136,15 @@
             android:textStyle="bold"
             android:layout_marginTop="15dp"/>
 
-            <Button
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/learnmore"
-                android:text="Learnmore"
-                android:textSize="20sp"
-
-                android:textAlignment="center"
-                android:textStyle="bold"
-                android:layout_marginTop="15dp"/>
-
-
-
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/learnmore"
+            android:text="Learnmore"
+            android:textSize="20sp"
+            android:textAlignment="center"
+            android:textStyle="bold"
+            android:layout_marginTop="15dp"/>
 
     </LinearLayout>
-
 </ScrollView>

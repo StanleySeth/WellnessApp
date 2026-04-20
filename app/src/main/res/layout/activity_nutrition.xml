@@ -24,9 +24,9 @@
             android:background="#1B5E20">
 
             <ImageView
+                android:id="@+id/ivHeroImage"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:src="@drawable/image5"
                 android:scaleType="centerCrop"
                 android:alpha="0.40"
                 android:contentDescription="@string/content_desc_hero"/>
@@ -158,9 +158,9 @@
                 android:orientation="vertical">
 
                 <ImageView
+                    android:id="@+id/ivTip1"
                     android:layout_width="match_parent"
                     android:layout_height="175dp"
-                    android:src="@drawable/image5"
                     android:scaleType="centerCrop"
                     android:contentDescription="@string/content_desc_fruits"/>
 
@@ -239,9 +239,9 @@
                 android:orientation="vertical">
 
                 <ImageView
+                    android:id="@+id/ivTip2"
                     android:layout_width="match_parent"
                     android:layout_height="175dp"
-                    android:src="@drawable/glass_of_water"
                     android:scaleType="centerCrop"
                     android:contentDescription="@string/content_desc_water"/>
 
@@ -320,9 +320,9 @@
                 android:orientation="vertical">
 
                 <ImageView
+                    android:id="@+id/ivTip3"
                     android:layout_width="match_parent"
                     android:layout_height="175dp"
-                    android:src="@drawable/image6"
                     android:scaleType="centerCrop"
                     android:contentDescription="@string/content_desc_balanced"/>
 
@@ -436,9 +436,9 @@
                 android:orientation="vertical">
 
                 <ImageView
+                    android:id="@+id/ivTip4"
                     android:layout_width="match_parent"
                     android:layout_height="175dp"
-                    android:src="@drawable/avoid_junk"
                     android:scaleType="centerCrop"
                     android:contentDescription="@string/content_desc_junk"/>
 
